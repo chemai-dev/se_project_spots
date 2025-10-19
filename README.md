@@ -4,7 +4,7 @@
 
 ### Overview
 
-This project was made to work very similer to other image sharing websites like instagram where you can post images and other users can view those images adn interact with them
+This project was made to work very similer to other image sharing websites like instagram where you can post images and other users can view those images and interact with them
 
 ### Tools Used
 
