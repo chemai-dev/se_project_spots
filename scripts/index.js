@@ -1,3 +1,5 @@
+import { enableValidation, configure } from "./validation.js";
+
 const initialCards = [
   {
     name: "Golden Gate Bridge",
@@ -181,3 +183,5 @@ initialCards.forEach(function (item) {
   const cardElement = getCardElement(item);
   cardsList.prepend(cardElement);
 });
+
+enableValidation(configure);

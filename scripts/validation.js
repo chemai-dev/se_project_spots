@@ -1,4 +1,4 @@
-const configure = {
+export const configure = {
   formSelector: ".modal__form",
   inputSelector: ".form__input",
   submitButtonSelector: ".form__save-button",
@@ -74,11 +74,9 @@ const setEventListeners = (formElement, configure) => {
   });
 };
 
-const enableValidation = (configure) => {
+export const enableValidation = (configure) => {
   const formList = document.querySelectorAll(configure.formSelector);
   formList.forEach((formElement) => {
     setEventListeners(formElement, configure);
   });
 };
-
-enableValidation(configure);
