@@ -45,7 +45,7 @@
 
 .profile__edit-button {
   display: flex;
-  justify-content: start;
+  justify-content: flex-start;
   font-weight: 500;
   background-color: transparent;
   border: none;

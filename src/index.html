@@ -8,18 +8,20 @@
     <meta name="description" content="To be determined" />
     <meta name="author" content="Nininahazwe Chemai" />
     <meta name="keywords" content="TBD, TBD, TBD" />
-    <link rel="stylesheet" href="./pages/index.css" />
-    <link rel="shortcut icon" href="favicon.ico" type="image/x-icon" />
   </head>
   <body>
     <div class="page">
       <header class="header">
-        <img src="./images/Logo.svg" alt="Spots Logo" class="header__logo" />
+        <img
+          src="<%= require('./images/Logo.svg')%>"
+          alt="Spots Logo"
+          class="header__logo"
+        />
       </header>
       <main class="content">
         <section class="profile page__section">
           <img
-            src="./images/avatar.jpg"
+            src="<%= require('./images/avatar.jpg')%>"
             alt="Image of Bessie Coleman"
             class="profile__picture"
           />
@@ -30,13 +32,16 @@
             </p>
 
             <button type="button" class="profile__edit-button">
-              <img src="./images/Pencil.svg" alt="Pencil Icon" />
+              <img
+                src="<%= require('./images/Pencil.svg')%>"
+                alt="Pencil Icon"
+              />
               Edit Profile
             </button>
           </div>
 
           <button type="button" class="profile__post-button">
-            <img src="./images/Cross.svg" alt="Cross Icon" />
+            <img src="<%= require('./images/Cross.svg')%>" alt="Cross Icon" />
             New Post
           </button>
         </section>
@@ -165,6 +170,5 @@
         </div>
       </div>
     </div>
-    <script type="module" src="./scripts/index.js"></script>
   </body>
 </html>
