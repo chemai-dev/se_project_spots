@@ -20,11 +20,20 @@
       </header>
       <main class="content">
         <section class="profile page__section">
-          <img
-            src="<%= require('./images/avatar.jpg')%>"
-            alt="Image of Bessie Coleman"
-            class="profile__picture"
-          />
+          <div class="profile__avatar-container">
+            <button class="profile__avatar-button">
+              <img
+                src="<%= require('./images/White-Pencil.svg')%>"
+                alt="Pencil Icon"
+                class="Profile__Pencil-Icon"
+              />
+            </button>
+            <img
+              src="<%= require('./images/avatar.jpg')%>"
+              alt="Image of Bessie Coleman"
+              class="profile__picture"
+            />
+          </div>
           <div class="profile__column">
             <h1 class="profile__name">Bessie Coleman</h1>
             <p class="profile__description">
@@ -167,6 +176,33 @@
           ></button>
           <img src="#" alt="" class="modal__image" />
           <p class="modal__caption"></p>
+        </div>
+      </div>
+
+      <div id="edit-avatar-modal" class="modal">
+        <div class="modal__container">
+          <button
+            type="button"
+            class="modal__close-button"
+            aria-label="close popup button"
+          ></button>
+          <h2 class="modal__title">Edit profile avatar</h2>
+          <form class="modal__form form" novalidate>
+            <fieldset class="form__fieldset">
+              <label for="avatar-image-link" class="form__label">
+                Profile Picture
+                <input
+                  type="url"
+                  class="form__input"
+                  id="avatar-image-link"
+                  placeholder="Paste the link to an image"
+                  required
+                />
+                <span class="form__error" id="avatar-image-link-error"></span>
+              </label>
+            </fieldset>
+            <button type="submit" class="form__save-button">Save</button>
+          </form>
         </div>
       </div>
     </div>

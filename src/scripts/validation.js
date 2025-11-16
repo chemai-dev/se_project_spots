@@ -41,7 +41,7 @@ const hasInvalidInput = (inputList) => {
   });
 };
 
-const toggleButtonState = (inputList, buttonElement, configure) => {
+export const toggleButtonState = (inputList, buttonElement, configure) => {
   if (hasInvalidInput(inputList)) {
     buttonElement.classList.add(configure.inactiveButtonClass);
     buttonElement.disabled = true;
