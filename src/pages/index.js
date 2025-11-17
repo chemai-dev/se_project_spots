@@ -1,33 +1,3 @@
-// const initialCards = [{
-//     name: "Golden Gate Bridge",
-//     link: "https://practicum-content.s3.us-west-1.amazonaws.com/software-engineer/spots/7-photo-by-griffin-wooldridge-from-pexels.jpg",
-//   },
-//   {
-//     name: "Val Thorens",
-//     link: "https://practicum-content.s3.us-west-1.amazonaws.com/software-engineer/spots/1-photo-by-moritz-feldmann-from-pexels.jpg",
-//   },
-//   {
-//     name: "Restaurant terrace",
-//     link: "https://practicum-content.s3.us-west-1.amazonaws.com/software-engineer/spots/2-photo-by-ceiline-from-pexels.jpg",
-//   },
-//   {
-//     name: "An outdoor cafe",
-//     link: "https://practicum-content.s3.us-west-1.amazonaws.com/software-engineer/spots/3-photo-by-tubanur-dogan-from-pexels.jpg",
-//   },
-//   {
-//     name: "A very long bridge, over the forest and through the trees",
-//     link: "https://practicum-content.s3.us-west-1.amazonaws.com/software-engineer/spots/4-photo-by-maurice-laschet-from-pexels.jpg",
-//   },
-//   {
-//     name: "Tunnel with morning light",
-//     link: "https://practicum-content.s3.us-west-1.amazonaws.com/software-engineer/spots/5-photo-by-van-anh-nguyen-from-pexels.jpg",
-//   },
-//   {
-//     name: "Mountain house",
-//     link: "https://practicum-content.s3.us-west-1.amazonaws.com/software-engineer/spots/6-photo-by-moritz-feldmann-from-pexels.jpg",
-//   },
-// ];
-
 import "./index.css";
 import {
   enableValidation,
@@ -79,6 +49,12 @@ const previewCloseButton = previewModal.querySelector(
 
 const cardsList = document.querySelector(".cards__list");
 
+const deleteModal = document.querySelector("#delete-modal");
+const deleteForm = deleteModal.querySelector(".modal__form");
+
+let selectedCard = null;
+let selectedCardId = null;
+
 const api = new Api({
   baseUrl: "https://around-api.en.tripleten-services.com/v1",
   headers: {
@@ -101,6 +77,27 @@ api
   })
   .catch(console.error);
 
+function handleDeleteCard(cardElement, data) {
+  selectedCard = cardElement;
+  selectedCardId = data._id;
+
+  openModal(deleteModal);
+}
+
+deleteModal.addEventListener("submit", handleDeleteSubmit);
+
+function handleDeleteSubmit(evt) {
+  evt.preventDefault();
+
+  api
+    .deleteCard(selectedCardId)
+    .then(() => {
+      selectedCard.remove();
+      closeModal(deleteModal);
+    })
+    .catch(console.error);
+}
+
 function getCardElement(data) {
   const cardElement = cardTemplate.cloneNode(true);
   const cardTitleElement = cardElement.querySelector(".card__title");
@@ -117,7 +114,7 @@ function getCardElement(data) {
   });
 
   cardDeleteButton.addEventListener("click", function () {
-    cardElement.remove();
+    handleDeleteCard(cardElement, data);
   });
 
   cardImageElement.addEventListener("click", function () {
@@ -214,23 +211,29 @@ newPostCloseButton.addEventListener("click", function () {
 
 function handleNewPostSubmit(event) {
   event.preventDefault();
-  const inputValues = {
-    name: newPostCaptionInput.value,
-    link: newPostImageLinkInput.value,
-  };
 
-  const cardElement = getCardElement(inputValues);
-  cardsList.prepend(cardElement);
-  newPostForm.reset();
+  const name = newPostCaptionInput.value;
+  const link = newPostImageLinkInput.value;
 
-  const inputList = Array.from(
-    newPostForm.querySelectorAll(configure.inputSelector)
-  );
-  const buttonElement = newPostForm.querySelector(
-    configure.submitButtonSelector
-  );
-  toggleButtonState(inputList, buttonElement, configure);
-  closeModal(newPostModal);
+  api
+    .addNewCard({ name, link })
+    .then((serverCard) => {
+      const cardElement = getCardElement(serverCard);
+      cardsList.prepend(cardElement);
+
+      newPostForm.reset();
+
+      const inputList = Array.from(
+        newPostForm.querySelectorAll(configure.inputSelector)
+      );
+      const buttonElement = newPostForm.querySelector(
+        configure.submitButtonSelector
+      );
+      toggleButtonState(inputList, buttonElement, configure);
+
+      closeModal(newPostModal);
+    })
+    .catch(console.error);
 }
 
 newPostForm.addEventListener("submit", handleNewPostSubmit);

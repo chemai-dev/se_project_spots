@@ -1,8 +1,8 @@
 export const configure = {
   formSelector: ".modal__form",
   inputSelector: ".form__input",
-  submitButtonSelector: ".form__save-button",
-  inactiveButtonClass: "form__save-button_inactive",
+  submitButtonSelector: ".modal__button",
+  inactiveButtonClass: "modal__button_inactive",
   inputErrorClass: "form__input_type_error",
 };
 

@@ -31,6 +31,12 @@
   box-sizing: border-box;
 }
 
+.modal__button-container {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+}
+
 .modal__image-container {
   position: relative;
 }
@@ -42,6 +48,35 @@
   border-radius: 8px;
   object-fit: contain;
   display: block;
+}
+
+.modal__button {
+  color: rgba(255, 255, 255, 1);
+  font-family: "poppins", Arial, sans-serif;
+  font-weight: 500;
+  font-size: 16px;
+  line-height: 100%;
+  background-color: rgba(33, 33, 33, 1);
+  border: 0;
+  border-radius: 8px;
+  max-width: 156px;
+  padding: 18px 32px;
+}
+
+.modal__button_inactive {
+  background-color: rgba(33, 33, 33, 0.5);
+}
+
+.modal__button:hover {
+  opacity: 0.8;
+  cursor: pointer;
+}
+
+/* .modal__button_type_cancel {
+} */
+.modal__button_type_delete {
+  background-color: rgba(255, 51, 51, 1);
+  color: rgba(33, 33, 33, 1);
 }
 
 .modal__close-button {
@@ -56,6 +91,10 @@
   padding: 0;
   opacity: 0.4;
   transition: opacity 0.2s linear;
+}
+
+.modal__close-button_delete {
+  position: ;
 }
 
 .modal__close-button_type_preview {
@@ -81,6 +120,11 @@
   font-size: 32px;
   line-height: 100%;
   color: rgba(33, 33, 33, 1);
+}
+
+.modal__title-center {
+  text-align: center;
+  font-size: 24px;
 }
 .modal__form {
   margin: 0;
