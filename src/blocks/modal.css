@@ -73,7 +73,8 @@
 }
 
 /* .modal__button_type_cancel {
-} */
+} if needed */
+
 .modal__button_type_delete {
   background-color: rgba(255, 51, 51, 1);
   color: rgba(33, 33, 33, 1);
@@ -91,10 +92,6 @@
   padding: 0;
   opacity: 0.4;
   transition: opacity 0.2s linear;
-}
-
-.modal__close-button_delete {
-  position: ;
 }
 
 .modal__close-button_type_preview {

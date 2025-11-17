@@ -3,8 +3,10 @@ import {
   enableValidation,
   configure,
   toggleButtonState,
+  resetValidation,
 } from "../scripts/validation.js";
 import Api from "../utils/Api.js";
+import { setButtonText } from "../utils/helpers.js";
 
 const cardTemplate = document
   .querySelector("#card-template")
@@ -50,7 +52,7 @@ const previewCloseButton = previewModal.querySelector(
 const cardsList = document.querySelector(".cards__list");
 
 const deleteModal = document.querySelector("#delete-modal");
-const deleteForm = deleteModal.querySelector(".modal__form");
+const cancelButton = deleteModal.querySelector("#cancel-button");
 
 let selectedCard = null;
 let selectedCardId = null;
@@ -86,8 +88,11 @@ function handleDeleteCard(cardElement, data) {
 
 deleteModal.addEventListener("submit", handleDeleteSubmit);
 
-function handleDeleteSubmit(evt) {
-  evt.preventDefault();
+function handleDeleteSubmit(event) {
+  event.preventDefault();
+
+  const submitButton = event.submitter;
+  setButtonText(submitButton, true, "Delete", "Deleting...");
 
   api
     .deleteCard(selectedCardId)
@@ -95,7 +100,10 @@ function handleDeleteSubmit(evt) {
       selectedCard.remove();
       closeModal(deleteModal);
     })
-    .catch(console.error);
+    .catch(console.error)
+    .finally(() => {
+      setButtonText(submitButton, false, "Delete", "Deleting...");
+    });
 }
 
 function getCardElement(data) {
@@ -110,7 +118,20 @@ function getCardElement(data) {
   cardTitleElement.textContent = data.name;
 
   cardLikeButton.addEventListener("click", function () {
-    cardLikeButton.classList.toggle("card__like-button_active");
+    const isLiked = cardLikeButton.classList.contains(
+      "card__like-button_active"
+    );
+
+    api
+      .changeLikeStatus(data._id, isLiked)
+      .then((updatedCard) => {
+        if (updatedCard.isLiked) {
+          cardLikeButton.classList.add("card__like-button_active");
+        } else {
+          cardLikeButton.classList.remove("card__like-button_active");
+        }
+      })
+      .catch(console.error);
   });
 
   cardDeleteButton.addEventListener("click", function () {
@@ -123,20 +144,22 @@ function getCardElement(data) {
     previewCaptionElement.textContent = data.name;
     openModal(previewModal);
   });
-
+  if (data.isLiked) {
+    cardLikeButton.classList.add("card__like-button_active");
+  }
   return cardElement;
 }
 
-function handleEscClose(evt) {
+function handleEscClose(event) {
   const openedModal = document.querySelector(".modal_is-opened");
-  if (evt.key === "Escape" && openedModal) {
+  if (event.key === "Escape" && openedModal) {
     closeModal(openedModal);
   }
 }
 
-function handleOverlayClose(evt) {
-  if (evt.target.classList.contains("modal")) {
-    closeModal(evt.target);
+function handleOverlayClose(event) {
+  if (event.target.classList.contains("modal")) {
+    closeModal(event.target);
   }
 }
 
@@ -156,14 +179,19 @@ previewCloseButton.addEventListener("click", function () {
   closeModal(previewModal);
 });
 
+cancelButton.addEventListener("click", function () {
+  closeModal(deleteModal);
+});
+
 editProfileButton.addEventListener("click", function () {
   openModal(editProfileModal);
   editProfileNameInput.value = profileNameElement.textContent;
   editProfileDescriptionInput.value = profileDescriptionElement.textContent;
-  resetValidation(editProfileModal, [
-    editProfileNameInput,
-    editProfileDescriptionInput,
-  ]);
+  resetValidation(
+    editProfileForm,
+    [editProfileNameInput, editProfileDescriptionInput],
+    configure
+  );
 });
 
 editProfileCloseButton.addEventListener("click", function () {
@@ -172,6 +200,10 @@ editProfileCloseButton.addEventListener("click", function () {
 
 function handleEditProfileSubmit(event) {
   event.preventDefault();
+
+  const submitButton = event.submitter;
+  setButtonText(submitButton, true, "Save", "Saving...");
+
   api
     .editUserInfo({
       name: editProfileNameInput.value,
@@ -182,11 +214,18 @@ function handleEditProfileSubmit(event) {
       profileDescriptionElement.textContent = editProfileDescriptionInput.value;
       closeModal(editProfileModal);
     })
-    .catch(console.error);
+    .catch(console.error)
+    .finally(() => {
+      setButtonText(submitButton, false, "Save", "Saving...");
+    });
 }
 
 function handleAvatarProfileSubmit(event) {
   event.preventDefault();
+
+  const submitButton = event.submitter;
+  setButtonText(submitButton, true, "Save", "Saving...");
+
   api
     .editAvatarImage({
       avatar: avatarImageLinkInput.value,
@@ -196,7 +235,10 @@ function handleAvatarProfileSubmit(event) {
       avatarForm.reset();
       closeModal(avatarModal);
     })
-    .catch(console.error);
+    .catch(console.error)
+    .finally(() => {
+      setButtonText(submitButton, false, "Save", "Saving...");
+    });
 }
 
 editProfileForm.addEventListener("submit", handleEditProfileSubmit);
@@ -214,6 +256,9 @@ function handleNewPostSubmit(event) {
 
   const name = newPostCaptionInput.value;
   const link = newPostImageLinkInput.value;
+
+  const submitButton = event.submitter;
+  setButtonText(submitButton, true, "Create", "Saving...");
 
   api
     .addNewCard({ name, link })
@@ -233,7 +278,10 @@ function handleNewPostSubmit(event) {
 
       closeModal(newPostModal);
     })
-    .catch(console.error);
+    .catch(console.error)
+    .finally(() => {
+      setButtonText(submitButton, false, "Create", "Saving...");
+    });
 }
 
 newPostForm.addEventListener("submit", handleNewPostSubmit);

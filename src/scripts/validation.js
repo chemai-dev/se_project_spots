@@ -51,9 +51,9 @@ export const toggleButtonState = (inputList, buttonElement, configure) => {
   }
 };
 
-const resetValidation = (formElement, inputList) => {
+export const resetValidation = (formElement, inputList, configure) => {
   inputList.forEach((input) => {
-    hideInputError(formElement, input);
+    hideInputError(formElement, input, configure);
   });
 };
 
