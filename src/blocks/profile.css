@@ -113,6 +113,16 @@
   cursor: pointer;
 }
 
+.profile__pencil-Icon_edit-profile {
+  height: 16px;
+  width: 16px;
+}
+
+.profile__pencil-Icon_edit-avatar {
+  height: 16px;
+  width: 16px;
+}
+
 @media screen and (max-width: 627px) {
   .profile {
     flex-direction: column;
@@ -120,14 +130,25 @@
   }
 
   .profile__picture {
-    height: 90px;
-    width: 90px;
+    height: 80px;
+    width: 80px;
   }
   .profile__avatar-container {
     margin: 0 0 12px;
   }
   .profile__avatar-button {
     visibility: visible;
+    justify-content: center;
+    align-items: center;
+    top: 52px;
+    left: 52px;
+    padding: 0px;
+    margin: 0;
+    gap: 0;
+
+    height: 24px;
+    width: 24px;
+    border-radius: 6px;
   }
 
   .profile__avatar-button::after {

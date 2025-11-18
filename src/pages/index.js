@@ -53,6 +53,9 @@ const cardsList = document.querySelector(".cards__list");
 
 const deleteModal = document.querySelector("#delete-modal");
 const cancelButton = deleteModal.querySelector("#cancel-button");
+const deleteModelCloseButton = deleteModal.querySelector(
+  ".modal__close-button_type_preview"
+);
 
 let selectedCard = null;
 let selectedCardId = null;
@@ -177,6 +180,10 @@ function closeModal(modal) {
 
 previewCloseButton.addEventListener("click", function () {
   closeModal(previewModal);
+});
+
+deleteModelCloseButton.addEventListener("click", function () {
+  closeModal(deleteModal);
 });
 
 cancelButton.addEventListener("click", function () {
