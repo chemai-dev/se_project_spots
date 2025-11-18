@@ -1,8 +1,8 @@
-const configure = {
+export const configure = {
   formSelector: ".modal__form",
   inputSelector: ".form__input",
-  submitButtonSelector: ".form__save-button",
-  inactiveButtonClass: "form__save-button_inactive",
+  submitButtonSelector: ".modal__button",
+  inactiveButtonClass: "modal__button_inactive",
   inputErrorClass: "form__input_type_error",
 };
 
@@ -41,7 +41,7 @@ const hasInvalidInput = (inputList) => {
   });
 };
 
-const toggleButtonState = (inputList, buttonElement, configure) => {
+export const toggleButtonState = (inputList, buttonElement, configure) => {
   if (hasInvalidInput(inputList)) {
     buttonElement.classList.add(configure.inactiveButtonClass);
     buttonElement.disabled = true;
@@ -51,9 +51,9 @@ const toggleButtonState = (inputList, buttonElement, configure) => {
   }
 };
 
-const resetValidation = (formElement, inputList) => {
+export const resetValidation = (formElement, inputList, configure) => {
   inputList.forEach((input) => {
-    hideInputError(formElement, input);
+    hideInputError(formElement, input, configure);
   });
 };
 
@@ -74,11 +74,9 @@ const setEventListeners = (formElement, configure) => {
   });
 };
 
-const enableValidation = (configure) => {
+export const enableValidation = (configure) => {
   const formList = document.querySelectorAll(configure.formSelector);
   formList.forEach((formElement) => {
     setEventListeners(formElement, configure);
   });
 };
-
-enableValidation(configure);
