@@ -11,6 +11,7 @@
   border-radius: 8px;
   height: 190px;
   width: 190px;
+  object-fit: cover;
 }
 
 .profile__avatar-container {
